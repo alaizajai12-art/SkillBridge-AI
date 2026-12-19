@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h3>Career Roadmap</h3>
+<form method="post"><select name="role">{% for r in roles %}<option value="{{r.id}}" {{'selected' if r.id==role.id}}>{{r.name}}</option>{% endfor %}</select>
+<button>Generate AI plan</button></form>
+<table><tr><th>Skill</th><th>Current</th><th>Target</th><th>Gap</th></tr>
+{% for g in gaps %}<tr><td>{{g.area}}</td><td>{{g.have}}</td><td>{{g.need}}</td><td>{{g.gap}}</td></tr>{% endfor %}</table>
+<h4>Recommended resources</h4><ul>{% for r in recs %}<li><a href="{{r.url}}">{{r.title}}</a> ({{r.kind}})</li>{% endfor %}</ul>
+{% if explain %}<h4>AI explanation</h4><pre style="white-space:pre-wrap">{{explain}}</pre>{% endif %}{% endblock %}

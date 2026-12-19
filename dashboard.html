@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h3>Hello, {{session.name}}</h3>
+<table><tr><th>Area</th><th>Level</th><th>Score</th><th></th></tr>
+{% for a in areas %}<tr><td>{{a}}</td><td>{{cur[a].level if a in cur else '-'}}</td>
+<td>{{'%.0f'|format(cur[a].pct) ~ '%' if a in cur else '-'}}</td><td><a href="/assess/{{a}}">{{'Retake' if a in cur else 'Take'}}</a></td></tr>{% endfor %}</table>
+<h4>Progress history</h4><table><tr><th>Date</th><th>Area</th><th>Score</th><th>Level</th></tr>
+{% for h in hist %}<tr><td>{{h.taken_at}}</td><td>{{h.area}}</td><td>{{'%.0f'|format(h.pct)}}%</td><td>{{h.level}}</td></tr>{% endfor %}</table>{% endblock %}

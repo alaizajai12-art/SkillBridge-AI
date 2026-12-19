@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillBridge AI</title>
+<style>body{font-family:system-ui;max-width:760px;margin:auto;padding:16px}nav a{margin-right:12px}
+input,select,button,textarea{padding:8px;margin:4px 0;width:100%;box-sizing:border-box}button{width:auto}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}.flash{color:#b00}</style></head><body>
+<h2>SkillBridge AI</h2>
+<nav>{% if session.uid %}<a href="/dashboard">Dashboard</a><a href="/roadmap">Roadmap</a>
+{% if session.role=='admin' %}<a href="/admin">Admin</a>{% endif %}<a href="/logout">Logout</a>{% endif %}</nav>
+{% for m in get_flashed_messages() %}<p class="flash">{{m}}</p>{% endfor %}
+{% block c %}{% endblock %}</body></html>

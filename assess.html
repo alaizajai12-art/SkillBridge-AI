@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h3>{{area}} Assessment</h3><form method="post">
+{% for q in qs %}<p><b>{{loop.index}}. {{q.text}}</b></p>
+{% for k in 'abcd' %}<label><input type="radio" name="q{{q.id}}" value="{{k}}" style="width:auto"> {{q[k]}}</label><br>{% endfor %}{% endfor %}
+<button>Submit</button></form>{% endblock %}

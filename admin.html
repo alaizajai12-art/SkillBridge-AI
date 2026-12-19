@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block c %}<h3>Admin</h3>
+<h4>Add question</h4><form method="post"><input type="hidden" name="what" value="question">
+<select name="area">{% for a in areas %}<option>{{a}}</option>{% endfor %}</select>
+<input name="text" placeholder="Question"><input name="a" placeholder="Choice A"><input name="b" placeholder="Choice B">
+<input name="c" placeholder="Choice C"><input name="d" placeholder="Choice D"><select name="answer"><option>a</option><option>b</option><option>c</option><option>d</option></select><button>Add</button></form>
+<h4>Add resource</h4><form method="post"><input type="hidden" name="what" value="resource">
+<select name="area">{% for a in areas %}<option>{{a}}</option>{% endfor %}</select><select name="level">{% for l in levels %}<option>{{l}}</option>{% endfor %}</select>
+<input name="title" placeholder="Title"><input name="kind" placeholder="Tutorial / Course / Project"><input name="url" placeholder="URL"><button>Add</button></form>
+<h4>Career role targets (0=Beginner … 4=Advanced)</h4><form method="post"><input type="hidden" name="what" value="role">
+<input name="name" placeholder="Role name"><input name="p" type="number" min="0" max="4" placeholder="Programming"><input name="d" type="number" min="0" max="4" placeholder="Database"><input name="n" type="number" min="0" max="4" placeholder="Networking"><button>Save</button></form>
+<table><tr><th>Role</th><th>Prog</th><th>DB</th><th>Net</th></tr>{% for r in roles %}<tr><td>{{r.name}}</td><td>{{r.programming}}</td><td>{{r.database}}</td><td>{{r.networking}}</td></tr>{% endfor %}</table>
+<h4>Analytics</h4><table><tr><th>Area</th><th>Level</th><th>Count</th></tr>{% for s in stats %}<tr><td>{{s.area}}</td><td>{{s.level}}</td><td>{{s.n}}</td></tr>{% endfor %}</table>
+<h4>Questions ({{qs|length}})</h4>{% endblock %}
